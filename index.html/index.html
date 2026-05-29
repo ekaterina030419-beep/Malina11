@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест-драйв участка | Малина Гарден</title>
+    <style>
+        :root {
+            --brand-color: #830500; /* Ваш цвет (скорректирован под формат HEX) */
+            --bg-dark: #0a2f24;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .brand-line { color: var(--brand-color); font-weight: bold; margin-bottom: 20px; }
+        .gradient-text { color: #78a890; font-weight: bold; }
+        
+        .btn {
+            background-color: var(--brand-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .hidden { display: none; }
+        .comment-box { background: var(--brand-color); padding: 20px; border-radius: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <div id="page0">
+        <div class="brand-line">Малина Гарден - студия ландшафтного дизайна</div>
+        <h2 style="color: #78a890;">Готовы ли вы создать сад своими руками?</h2>
+        <p>Планируете благоустроить свой участок?</p>
+        <p>Кажется все просто: постелить рулонный газон, воткнуть туи вдоль забора, проложить дорожки… Но современный ландшафт - это скрытая инженерия.</p>
+        <button class="btn" onclick="nextPage(1)">НАЧАТЬ ТЕСТ-ДРАЙВ</button>
+    </div>
+
+    <div id="quiz-area" class="hidden"></div>
+</div>
+
+<script>
+    const data = [
+        { q: "Знаете ли вы тип почвы, уровень грунтовых вод и как отвести воду после ливней?", opts: ["Да, есть геология и план водоотвода", "Примерно понимаю, где лужи - прокопаю дренаж", "Вода сама впитается, земля визуально ровная"] },
+        { q: "Что важнее всего при проектировании автополива на участке?", opts: ["Купить мощный насос", "Разложить дождеватели красиво", "Рассчитать расход воды, давление и зоны", "Установить таймер"] },
+        { q: "Как планируете подбирать растения для участка?", opts: ["Учту инсоляцию, кислотность и размер", "Куплю в питомнике то, что красиво цветет", "Посажу то, что посоветовали соседи"] },
+        { q: "Ландшафтные работы требуют серьёзных усилий. Кто это сделает?", opts: ["Готов провести сезон в сапогах", "Найму разнорабочих и буду сам ими командовать", "Хочу делегировать профессионалам"] },
+        { q: "Ваша главная цель на участке?", opts: ["Сэкономить максимум денег на всём", "Получить красивую картинку быстрее", "Статусное пространство без переделок"] }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function nextPage(id) {
+        if (id > data.length) return showResult();
+        currentQ = id - 1;
+        document.getElementById('page0').classList.add('hidden');
+        document.getElementById('quiz-area').classList.remove('hidden');
+        
+        let html = `<h2 style="color:var(--brand-color)">ВОПРОС ${id}/5</h2><p>${data[currentQ].q}</p>`;
+        data[currentQ].opts.forEach((o, i) => {
+            html += `<button class="btn" onclick="showComment(${i})">${o}</button>`;
+        });
+        document.getElementById('quiz-area').innerHTML = html;
+    }
+
+    function showComment(choiceIdx) {
+        score += (choiceIdx === 0 ? 20 : 0);
+        document.getElementById('quiz-area').innerHTML = `
+            <div class="comment-box">
+                <h3 style="color:white">НАДЕЖДА КОММЕНТИРУЕТ:</h3>
+                <p>Ошибки водоотведения ведут к вымоканию газона и подтоплению фундамента. Стоимость исправления многократно превышает стоимость грамотного проектирования.</p>
+                <button class="btn" style="background:white; color:var(--brand-color)" onclick="nextPage(${currentQ + 2})">СЛЕДУЮЩИЙ ВОПРОС</button>
+            </div>
+        `;
+    }
+
+    function showResult() {
+        document.getElementById('quiz-area').innerHTML = `
+            <h2 style="color:var(--brand-color)">Ваш результат: ${score}%</h2>
+            <p>Риск ошибок высок. Самостоятельный ландшафтный дизайн часто приводит к убыткам. Хватит гадать! Спланируйте свой идеальный участок.</p>
+            <a href="https://t.me/Gorbunova_Nadezhda"><button class="btn">Записаться на консультацию</button></a>
+            <a href="https://t.me/malina_ld"><button class="btn">Подписаться на канал</button></a>
+        `;
+    }
+</script>
+
+</body>
+</html>
